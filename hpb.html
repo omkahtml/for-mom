@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Днём Рождения, Мама!</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ffdee9, #b5fffc);
+        text-align: center;
+        overflow: hidden;
+    }
+    h1 {
+        font-size: 2.2em;
+        margin-top: 15%;
+        color: #d63384;
+        animation: fadeIn 2s ease-in-out;
+        position: relative;
+        z-index: 5;
+    }
+    .btn {
+        background: #ff69b4;
+        color: white;
+        padding: 15px 25px;
+        border: none;
+        font-size: 1.2em;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: transform 0.3s ease;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        position: relative;
+        z-index: 10;
+    }
+    .btn:hover {
+        transform: scale(1.1);
+    }
+    @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+    .flower {
+        position: absolute;
+        top: -50px;
+        font-size: 24px;
+        animation: fall linear infinite;
+        z-index: 1;
+    }
+    @keyframes fall {
+        0% {transform: translateY(-50px);}
+        100% {transform: translateY(110vh);}
+    }
+    .message {
+        display: none;
+        margin-top: 20px;
+        padding: 20px;
+        font-size: 1.4em;
+        color: #444;
+        background: rgba(255,255,255,0.8);
+        border-radius: 15px;
+        width: 80%;
+        margin-left: auto;
+        margin-right: auto;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        animation: fadeIn 2s ease forwards;
+        position: relative;
+        z-index: 5;
+    }
+    .heart {
+        position: absolute;
+        color: red;
+        font-size: 20px;
+        animation: floatUp 5s linear infinite;
+        z-index: 1;
+    }
+    @keyframes floatUp {
+        0% {transform: translateY(0) scale(1);}
+        100% {transform: translateY(-110vh) scale(0.5);}
+    }
+    .big-heart {
+        font-size: 4em;
+        margin-top: 15px;
+        animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+        0% {transform: scale(1);}
+        50% {transform: scale(1.3);}
+        100% {transform: scale(1);}
+    }
+    /* Маленькие окна */
+    .small-note {
+        position: absolute;
+        padding: 10px 15px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        font-size: 1em;
+        animation: fadeIn 2s ease forwards;
+        opacity: 0;
+    }
+    /* Фейерверки */
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 2;
+    }
+</style>
+</head>
+<body>
+
+<h1>С Днём Рождения, Мама! 💖</h1>
+<button class="btn" onclick="showGift()">Открыть подарок 🎁</button>
+
+<div class="message" id="giftMessage">
+    Мамочка, ты самая лучшая в мире! 🌷  
+    Спасибо за твою любовь, заботу и поддержку.  
+    Пусть твоя жизнь будет такой же яркой и тёплой, как твоя душа ❤️
+    <div class="big-heart">❤️</div>
+</div>
+
+<audio id="bgMusic" src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3"></audio>
+<canvas id="fireworks"></canvas>
+
+<script>
+// Показ подарка
+function showGift() {
+    document.getElementById("bgMusic").play();
+    document.getElementById("giftMessage").style.display = "block";
+    createSmallNotes();
+    startFireworks();
+}
+
+// Цветы
+function createFlower() {
+    const flower = document.createElement("div");
+    flower.classList.add("flower");
+    const flowers = ["🌸","🌹","🌼","🌷","💐"];
+    flower.innerHTML = flowers[Math.floor(Math.random()*flowers.length)];
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration = (3 + Math.random() * 5) + "s";
+    document.body.appendChild(flower);
+    setTimeout(() => flower.remove(), 8000);
+}
+
+// Сердца
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.bottom = "-20px";
+    heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+
+// Маленькие записки
+function createSmallNotes() {
+    const phrases = ["Ты — моё солнце ☀️", "Люблю тебя ❤️", "Ты — вдохновение 🌸", "Спасибо, мама 💐"];
+    for (let i = 0; i < 5; i++) {
+        const note = document.createElement("div");
+        note.classList.add("small-note");
+        note.innerText = phrases[Math.floor(Math.random()*phrases.length)];
+        note.style.top = Math.random()*80 + "vh";
+        note.style.left = Math.random()*80 + "vw";
+        document.body.appendChild(note);
+        setTimeout(() => note.style.opacity = 1, 500*i);
+        setTimeout(() => note.remove(), 6000);
+    }
+}
+
+// Фейерверки
+const canvas = document.getElementById('fireworks');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+let particles = [];
+
+function startFireworks() {
+    particles = [];
+    for (let i = 0; i < 100; i++) {
+        particles.push({
+            x: canvas.width/2,
+            y: canvas.height/2,
+            dx: Math.random() * 4 - 2,
+            dy: Math.random() * 4 - 2,
+            life: 100,
+            color: `hsl(${Math.random()*360}, 100%, 50%)`
+        });
+    }
+    animateFireworks();
+}
+
+function animateFireworks() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach((p, i) => {
+        p.x += p.dx;
+        p.y += p.dy;
+        p.life--;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3, 0, Math.PI*2);
+        ctx.fill();
+    });
+    particles = particles.filter(p => p.life > 0);
+    if (particles.length > 0) requestAnimationFrame(animateFireworks);
+}
+
+setInterval(createFlower, 300);
+setInterval(createHeart, 800);
+</script>
+
+</body>
+</html>
